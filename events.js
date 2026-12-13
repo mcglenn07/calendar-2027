@@ -1,0 +1,95 @@
+// EDIT THIS FILE to add or change activities. Then commit and push.
+// date: "YYYY-MM-DD" if the day is set, or null if only the month is known.
+// month: 1-12 (needed when date is null)
+// status: "confirmed" | "tentative" | "tbd"
+window.CALENDAR_TITLE = "District Calendar of Activities 2027";
+window.CALENDAR_UPDATED = "2026-12-13";
+
+window.EVENTS = [
+  {
+    date: "2027-01-10",
+    title: "Goal Setting for 2027",
+    details: "District sets its goals first. Each branch then builds its own goals and plan based on the District plan.",
+    audience: "District and branch leaders",
+    status: "tentative",
+    note: "Top-down approach proposed. Awaiting confirmation."
+  },
+  {
+    date: "2027-02-13",
+    title: "District Ministering Day",
+    details: "Same-day ministering across all branches (or half-day missions). Meet online afterwards to report and share miracles.",
+    audience: "All branches",
+    status: "confirmed"
+  },
+  {
+    date: "2027-03-06",
+    title: "Invite a Friend to Church: Workshop and Fireside",
+    details: "Workshop and fireside on inviting friends.",
+    audience: "Unit leaders",
+    status: "confirmed"
+  },
+  {
+    date: null, month: 4,
+    title: "General Conference",
+    details: "Fill the church with friends and members.",
+    audience: "Everyone",
+    status: "confirmed"
+  },
+  {
+    date: "2027-05-22",
+    title: "Missionary Prep Class Certificate Awarding",
+    details: "Ages 17-26 must attend, brothers and sisters. Each unit should start the 15-week class around February or March.",
+    audience: "Ages 17-26",
+    status: "confirmed"
+  },
+  {
+    date: null, month: 6,
+    title: "Service Activities",
+    details: "Clean-ups, brigada, and similar. District coastal clean-up or other projects are possible.",
+    audience: "Everyone",
+    status: "tbd",
+    note: "Month not yet sure."
+  },
+  {
+    date: "2027-07-17",
+    title: "Back to Class: Love, Share, Invite",
+    details: "Invite all students (elementary, high school, senior high, college). Train them to love, share and invite through workshops, seminars and games.",
+    audience: "Students of all levels",
+    status: "confirmed"
+  },
+  {
+    date: "2027-08-28",
+    title: "Sport Fest",
+    details: "Basketball, volleyball, badminton, table tennis and more. One day, or spread over several weeks.",
+    audience: "Everyone",
+    status: "confirmed"
+  },
+  {
+    date: null, month: 9,
+    title: "Family Day",
+    details: "Invite everyone. Visit inactive members and part-member families for the activity.",
+    audience: "Everyone, especially inactive and part-member families",
+    status: "confirmed"
+  },
+  {
+    date: null, month: 10,
+    title: "General Conference",
+    details: "Invite friends and fill the church.",
+    audience: "Everyone",
+    status: "confirmed"
+  },
+  {
+    date: null, month: 11,
+    title: "Family Tree Month",
+    details: "Each unit works on family trees and remembers loved ones who have passed. Hold an activity, invite non-members and introduce them to the app.",
+    audience: "All units, non-member friends",
+    status: "confirmed"
+  },
+  {
+    date: "2027-12-11",
+    title: "Christmas Concert or Christmas Devotional",
+    details: "Format to be decided.",
+    audience: "Everyone",
+    status: "confirmed"
+  }
+];

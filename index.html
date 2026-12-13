@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar of Activities 2027</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --accent:#2f5d9e;
+          --ok:#1a7f4b; --ok-bg:#e6f5ec; --tent:#9a6700; --tent-bg:#fff4d6; --tbd:#555; --tbd-bg:#eceef2; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
+  header { background:var(--accent); color:#fff; padding:28px 20px; }
+  header h1 { margin:0 0 4px; font-size:1.6rem; }
+  header p { margin:0; opacity:.85; font-size:.9rem; }
+  main { max-width:1100px; margin:0 auto; padding:20px; }
+  .next { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--accent); border-radius:10px; padding:14px 16px; margin-bottom:18px; }
+  .next small { color:var(--muted); text-transform:uppercase; letter-spacing:.05em; font-size:.7rem; }
+  .next strong { display:block; font-size:1.1rem; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .bar button { border:1px solid var(--line); background:var(--card); padding:7px 14px; border-radius:999px; cursor:pointer; font-size:.85rem; }
+  .bar button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; }
+  .month { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .month.now { border-color:var(--accent); box-shadow:0 0 0 2px #2f5d9e22; }
+  .month h2 { margin:0 0 10px; font-size:1rem; color:var(--accent); }
+  .empty { color:var(--muted); font-size:.85rem; font-style:italic; }
+  .ev { border-top:1px solid var(--line); padding:10px 0; }
+  .ev:first-of-type { border-top:0; padding-top:0; }
+  .when { font-size:.78rem; font-weight:600; color:var(--muted); }
+  .ev h3 { margin:2px 0 4px; font-size:.98rem; }
+  .ev p { margin:0 0 4px; font-size:.86rem; }
+  .meta { font-size:.78rem; color:var(--muted); }
+  .chip { display:inline-block; font-size:.68rem; font-weight:700; padding:2px 8px; border-radius:999px; margin-left:6px; text-transform:uppercase; letter-spacing:.03em; }
+  .confirmed { background:var(--ok-bg); color:var(--ok); }
+  .tentative { background:var(--tent-bg); color:var(--tent); }
+  .tbd { background:var(--tbd-bg); color:var(--tbd); }
+  .past { opacity:.55; }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; padding:24px; }
+  @media print { header { background:none; color:#000; } .bar, .next { display:none; } .month { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="updated"></p>
+</header>
+<main>
+  <div class="next" id="next" hidden></div>
+  <div class="bar" id="bar">
+    <button data-f="all" class="on">All</button>
+    <button data-f="confirmed">Confirmed</button>
+    <button data-f="tentative">Tentative</button>
+    <button data-f="tbd">Date TBD</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>Printable: use your browser's Print option.</footer>
+
+<script src="events.js"></script>
+<script>
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const LABEL = { confirmed:"Confirmed", tentative:"Tentative", tbd:"TBD" };
+let filter = "all";
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const parse = d => { const [y,m,day] = d.split("-").map(Number); return new Date(y, m-1, day); };
+const monthOf = e => e.date ? parse(e.date).getMonth() : e.month - 1;
+const whenText = e => e.date
+  ? (d => `${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}`)(parse(e.date))
+  : "Date to be set";
+
+document.getElementById("title").textContent = window.CALENDAR_TITLE;
+document.getElementById("updated").textContent = "Last updated: " + window.CALENDAR_UPDATED;
+
+function render() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  MONTHS.forEach((name, i) => {
+    const evs = window.EVENTS
+      .filter(e => monthOf(e) === i && (filter === "all" || e.status === filter))
+      .sort((a,b) => (a.date || "9") .localeCompare(b.date || "9"));
+    const isNow = today.getFullYear() === 2027 && today.getMonth() === i;
+    const box = document.createElement("section");
+    box.className = "month" + (isNow ? " now" : "");
+    box.innerHTML = `<h2>${name}</h2>` + (evs.length ? evs.map(e => {
+      const past = e.date && parse(e.date) < today;
+      return `<div class="ev ${past ? "past" : ""}">
+        <div class="when">${esc(whenText(e))}<span class="chip ${esc(e.status)}">${esc(LABEL[e.status] || e.status)}</span></div>
+        <h3>${esc(e.title)}</h3>
+        <p>${esc(e.details)}</p>
+        <div class="meta">${e.audience ? "For: " + esc(e.audience) : ""}${e.note ? " &middot; " + esc(e.note) : ""}</div>
+      </div>`;
+    }).join("") : `<div class="empty">Nothing planned yet.</div>`);
+    grid.appendChild(box);
+  });
+
+  const upcoming = window.EVENTS.filter(e => e.date && parse(e.date) >= today)
+    .sort((a,b) => a.date.localeCompare(b.date))[0];
+  const nx = document.getElementById("next");
+  if (upcoming) {
+    const days = Math.round((parse(upcoming.date) - today) / 864e5);
+    nx.hidden = false;
+    nx.innerHTML = `<small>Next activity</small><strong>${esc(upcoming.title)}</strong>
+      ${esc(whenText(upcoming))} &middot; ${days === 0 ? "today" : days + " day" + (days === 1 ? "" : "s") + " away"}`;
+  } else nx.hidden = true;
+}
+
+document.getElementById("bar").addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  filter = b.dataset.f;
+  document.querySelectorAll("#bar button").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+render();
+</script>
+</body>
+</html>
