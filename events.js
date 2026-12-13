@@ -2,12 +2,14 @@
 // date: "YYYY-MM-DD" if the day is set, or null if only the month is known.
 // month: 1-12 (needed when date is null)
 // status: "confirmed" | "tentative" | "tbd"
+// org: which organization runs it, e.g. "Missionary Work", "Relief Society". Filter buttons are made from these.
 window.CALENDAR_TITLE = "District Calendar of Activities 2027";
 window.CALENDAR_UPDATED = "2026-12-13";
 
 window.EVENTS = [
   {
     date: "2027-01-10",
+    org: "Missionary Work",
     title: "Goal Setting for 2027",
     details: "District sets its goals first. Each branch then builds its own goals and plan based on the District plan.",
     audience: "District and branch leaders",
@@ -16,6 +18,7 @@ window.EVENTS = [
   },
   {
     date: "2027-02-13",
+    org: "Missionary Work",
     title: "District Ministering Day",
     details: "Same-day ministering across all branches (or half-day missions). Meet online afterwards to report and share miracles.",
     audience: "All branches",
@@ -23,6 +26,7 @@ window.EVENTS = [
   },
   {
     date: "2027-03-06",
+    org: "Missionary Work",
     title: "Invite a Friend to Church: Workshop and Fireside",
     details: "Workshop and fireside on inviting friends.",
     audience: "Unit leaders",
@@ -30,6 +34,7 @@ window.EVENTS = [
   },
   {
     date: null, month: 4,
+    org: "Missionary Work",
     title: "General Conference",
     details: "Fill the church with friends and members.",
     audience: "Everyone",
@@ -37,6 +42,7 @@ window.EVENTS = [
   },
   {
     date: "2027-05-22",
+    org: "Missionary Work",
     title: "Missionary Prep Class Certificate Awarding",
     details: "Ages 17-26 must attend, brothers and sisters. Each unit should start the 15-week class around February or March.",
     audience: "Ages 17-26",
@@ -44,6 +50,7 @@ window.EVENTS = [
   },
   {
     date: null, month: 6,
+    org: "Missionary Work",
     title: "Service Activities",
     details: "Clean-ups, brigada, and similar. District coastal clean-up or other projects are possible.",
     audience: "Everyone",
@@ -52,6 +59,7 @@ window.EVENTS = [
   },
   {
     date: "2027-07-17",
+    org: "Missionary Work",
     title: "Back to Class: Love, Share, Invite",
     details: "Invite all students (elementary, high school, senior high, college). Train them to love, share and invite through workshops, seminars and games.",
     audience: "Students of all levels",
@@ -59,6 +67,7 @@ window.EVENTS = [
   },
   {
     date: "2027-08-28",
+    org: "Missionary Work",
     title: "Sport Fest",
     details: "Basketball, volleyball, badminton, table tennis and more. One day, or spread over several weeks.",
     audience: "Everyone",
@@ -66,6 +75,7 @@ window.EVENTS = [
   },
   {
     date: null, month: 9,
+    org: "Missionary Work",
     title: "Family Day",
     details: "Invite everyone. Visit inactive members and part-member families for the activity.",
     audience: "Everyone, especially inactive and part-member families",
@@ -73,6 +83,7 @@ window.EVENTS = [
   },
   {
     date: null, month: 10,
+    org: "Missionary Work",
     title: "General Conference",
     details: "Invite friends and fill the church.",
     audience: "Everyone",
@@ -80,6 +91,7 @@ window.EVENTS = [
   },
   {
     date: null, month: 11,
+    org: "Missionary Work",
     title: "Family Tree Month",
     details: "Each unit works on family trees and remembers loved ones who have passed. Hold an activity, invite non-members and introduce them to the app.",
     audience: "All units, non-member friends",
@@ -87,6 +99,7 @@ window.EVENTS = [
   },
   {
     date: "2027-12-11",
+    org: "Missionary Work",
     title: "Christmas Concert or Christmas Devotional",
     details: "Format to be decided.",
     audience: "Everyone",

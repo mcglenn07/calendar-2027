@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calendar of Activities 2027</title>
+<title>District Calendar of Activities 2027</title>
 <style>
   :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --accent:#2f5d9e;
           --ok:#1a7f4b; --ok-bg:#e6f5ec; --tent:#9a6700; --tent-bg:#fff4d6; --tbd:#555; --tbd-bg:#eceef2; }
@@ -13,12 +13,38 @@
   header h1 { margin:0 0 4px; font-size:1.6rem; }
   header p { margin:0; opacity:.85; font-size:.9rem; }
   main { max-width:1100px; margin:0 auto; padding:20px; }
+  button { font:inherit; }
   .next { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--accent); border-radius:10px; padding:14px 16px; margin-bottom:18px; }
   .next small { color:var(--muted); text-transform:uppercase; letter-spacing:.05em; font-size:.7rem; }
   .next strong { display:block; font-size:1.1rem; }
-  .bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
-  .bar button { border:1px solid var(--line); background:var(--card); padding:7px 14px; border-radius:999px; cursor:pointer; font-size:.85rem; }
-  .bar button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  .bar .sp { flex:1; }
+  .pill { border:1px solid var(--line); background:var(--card); padding:7px 14px; border-radius:999px; cursor:pointer; font-size:.85rem; color:var(--ink); }
+  .pill.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+  /* Month calendar */
+  .cal { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .cal-head { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-bottom:1px solid var(--line); }
+  .cal-head h2 { margin:0; font-size:1.25rem; color:var(--accent); }
+  .nav { border:1px solid var(--line); background:var(--card); width:38px; height:38px; border-radius:8px; cursor:pointer; font-size:1.1rem; color:var(--ink); }
+  .nav:disabled { opacity:.3; cursor:default; }
+  .dow, .days { display:grid; grid-template-columns:repeat(7,1fr); }
+  .dow div { padding:8px 6px; font-size:.72rem; font-weight:700; color:var(--muted); text-transform:uppercase; text-align:center; border-bottom:1px solid var(--line); }
+  .day { min-height:96px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:6px; }
+  .day:nth-child(7n) { border-right:0; }
+  .day.out { background:#fafbfc; }
+  .num { font-size:.8rem; font-weight:600; color:var(--muted); }
+  .day.today .num { background:var(--accent); color:#fff; border-radius:999px; padding:1px 7px; }
+  .tag { display:block; width:100%; text-align:left; margin-top:4px; border:0; border-radius:4px; padding:3px 6px; font-size:.74rem; font-weight:600; line-height:1.25; cursor:pointer; }
+  .tag.confirmed { background:var(--ok-bg); color:var(--ok); }
+  .tag.tentative { background:var(--tent-bg); color:var(--tent); }
+  .tag.tbd { background:var(--tbd-bg); color:var(--tbd); }
+  .tag.past { opacity:.55; }
+
+  .details { margin-top:14px; }
+  .details h3.sec { font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin:0 0 8px; }
+
+  /* Event cards (month details + year list) */
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; }
   .month { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
   .month.now { border-color:var(--accent); box-shadow:0 0 0 2px #2f5d9e22; }
@@ -26,17 +52,28 @@
   .empty { color:var(--muted); font-size:.85rem; font-style:italic; }
   .ev { border-top:1px solid var(--line); padding:10px 0; }
   .ev:first-of-type { border-top:0; padding-top:0; }
+  .ev.flash { animation:flash 1.2s; }
+  @keyframes flash { 0% { background:#2f5d9e22; } 100% { background:transparent; } }
   .when { font-size:.78rem; font-weight:600; color:var(--muted); }
   .ev h3 { margin:2px 0 4px; font-size:.98rem; }
   .ev p { margin:0 0 4px; font-size:.86rem; }
+  .org { font-size:.72rem; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:.04em; margin:-2px 0 4px; }
+  #orgbar .pill.on { background:var(--ink); border-color:var(--ink); }
   .meta { font-size:.78rem; color:var(--muted); }
   .chip { display:inline-block; font-size:.68rem; font-weight:700; padding:2px 8px; border-radius:999px; margin-left:6px; text-transform:uppercase; letter-spacing:.03em; }
-  .confirmed { background:var(--ok-bg); color:var(--ok); }
-  .tentative { background:var(--tent-bg); color:var(--tent); }
-  .tbd { background:var(--tbd-bg); color:var(--tbd); }
+  .chip.confirmed { background:var(--ok-bg); color:var(--ok); }
+  .chip.tentative { background:var(--tent-bg); color:var(--tent); }
+  .chip.tbd { background:var(--tbd-bg); color:var(--tbd); }
   .past { opacity:.55; }
   footer { text-align:center; color:var(--muted); font-size:.8rem; padding:24px; }
-  @media print { header { background:none; color:#000; } .bar, .next { display:none; } .month { break-inside:avoid; } }
+
+  @media (max-width:640px) {
+    main { padding:12px; }
+    .day { min-height:64px; padding:4px; }
+    .tag { font-size:0; padding:0; height:8px; border-radius:999px; }
+    .tag.confirmed { background:var(--ok); } .tag.tentative { background:var(--tent); } .tag.tbd { background:var(--tbd); }
+  }
+  @media print { header { background:none; color:#000; } .bar, .next, .nav { display:none; } .month { break-inside:avoid; } }
 </style>
 </head>
 <body>
@@ -46,22 +83,29 @@
 </header>
 <main>
   <div class="next" id="next" hidden></div>
-  <div class="bar" id="bar">
-    <button data-f="all" class="on">All</button>
-    <button data-f="confirmed">Confirmed</button>
-    <button data-f="tentative">Tentative</button>
-    <button data-f="tbd">Date TBD</button>
+  <div class="bar" id="viewbar">
+    <button class="pill on" data-v="month">Month</button>
+    <button class="pill" data-v="year">Whole year</button>
+    <span class="sp"></span>
   </div>
-  <div class="grid" id="grid"></div>
+  <div class="bar" id="orgbar"></div>
+  <div class="bar" id="bar">
+    <button class="pill on" data-f="all">All</button>
+    <button class="pill" data-f="confirmed">Confirmed</button>
+    <button class="pill" data-f="tentative">Tentative</button>
+    <button class="pill" data-f="tbd">Date TBD</button>
+  </div>
+  <div id="view"></div>
 </main>
 <footer>Printable: use your browser's Print option.</footer>
 
 <script src="events.js"></script>
 <script>
+const YEAR = 2027;
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const LABEL = { confirmed:"Confirmed", tentative:"Tentative", tbd:"TBD" };
-let filter = "all";
+let filter = "all", org = "all", view = "month";
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const parse = d => { const [y,m,day] = d.split("-").map(Number); return new Date(y, m-1, day); };
@@ -69,35 +113,71 @@ const monthOf = e => e.date ? parse(e.date).getMonth() : e.month - 1;
 const whenText = e => e.date
   ? (d => `${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}`)(parse(e.date))
   : "Date to be set";
+const today = (() => { const t = new Date(); t.setHours(0,0,0,0); return t; })();
+const EVENTS = window.EVENTS.map((e, i) => ({ ...e, id: i }));
+const ORGS = [...new Set(EVENTS.map(e => e.org || "General"))].sort();
+const shown = () => EVENTS.filter(e => (filter === "all" || e.status === filter) && (org === "all" || (e.org || "General") === org));
+const isPast = e => e.date && parse(e.date) < today;
+const byDate = (a,b) => (a.date || "9").localeCompare(b.date || "9");
+
+// Start on this month during 2027, otherwise on the month of the next activity.
+let cur = today.getFullYear() === YEAR ? today.getMonth()
+  : (() => { const n = EVENTS.filter(e => e.date && parse(e.date) >= today).sort(byDate)[0]; return n ? monthOf(n) : 0; })();
 
 document.getElementById("title").textContent = window.CALENDAR_TITLE;
+document.title = window.CALENDAR_TITLE;
 document.getElementById("updated").textContent = "Last updated: " + window.CALENDAR_UPDATED;
 
-function render() {
-  const today = new Date(); today.setHours(0,0,0,0);
-  const grid = document.getElementById("grid");
-  grid.innerHTML = "";
-  MONTHS.forEach((name, i) => {
-    const evs = window.EVENTS
-      .filter(e => monthOf(e) === i && (filter === "all" || e.status === filter))
-      .sort((a,b) => (a.date || "9") .localeCompare(b.date || "9"));
-    const isNow = today.getFullYear() === 2027 && today.getMonth() === i;
-    const box = document.createElement("section");
-    box.className = "month" + (isNow ? " now" : "");
-    box.innerHTML = `<h2>${name}</h2>` + (evs.length ? evs.map(e => {
-      const past = e.date && parse(e.date) < today;
-      return `<div class="ev ${past ? "past" : ""}">
-        <div class="when">${esc(whenText(e))}<span class="chip ${esc(e.status)}">${esc(LABEL[e.status] || e.status)}</span></div>
-        <h3>${esc(e.title)}</h3>
-        <p>${esc(e.details)}</p>
-        <div class="meta">${e.audience ? "For: " + esc(e.audience) : ""}${e.note ? " &middot; " + esc(e.note) : ""}</div>
-      </div>`;
-    }).join("") : `<div class="empty">Nothing planned yet.</div>`);
-    grid.appendChild(box);
-  });
+const evHtml = e => `<div class="ev ${isPast(e) ? "past" : ""}" id="ev-${e.id}">
+  <div class="when">${esc(whenText(e))}<span class="chip ${esc(e.status)}">${esc(LABEL[e.status] || e.status)}</span></div>
+  <h3>${esc(e.title)}</h3>
+  <div class="org">${esc(e.org || "General")}</div>
+  <p>${esc(e.details)}</p>
+  <div class="meta">${e.audience ? "For: " + esc(e.audience) : ""}${e.note ? " &middot; " + esc(e.note) : ""}</div>
+</div>`;
 
-  const upcoming = window.EVENTS.filter(e => e.date && parse(e.date) >= today)
-    .sort((a,b) => a.date.localeCompare(b.date))[0];
+function renderMonth() {
+  const evs = shown().filter(e => monthOf(e) === cur).sort(byDate);
+  const first = new Date(YEAR, cur, 1);
+  const start = new Date(YEAR, cur, 1 - first.getDay());
+  const cells = [];
+  const weeks = Math.ceil((first.getDay() + new Date(YEAR, cur + 1, 0).getDate()) / 7);
+  for (let i = 0; i < weeks * 7; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const iso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    const inMonth = d.getMonth() === cur;
+    const tags = inMonth ? evs.filter(e => e.date === iso)
+      .map(e => `<button class="tag ${esc(e.status)} ${isPast(e) ? "past" : ""}" data-id="${e.id}" title="${esc(e.title)}">${esc(e.title)}</button>`).join("") : "";
+    cells.push(`<div class="day ${inMonth ? "" : "out"} ${+d === +today ? "today" : ""}">
+      <span class="num">${d.getDate()}</span>${tags}</div>`);
+  }
+  return `<section class="cal">
+    <div class="cal-head">
+      <button class="nav" data-step="-1" ${cur === 0 ? "disabled" : ""} aria-label="Previous month">&#8249;</button>
+      <h2>${MONTHS[cur]} ${YEAR}</h2>
+      <button class="nav" data-step="1" ${cur === 11 ? "disabled" : ""} aria-label="Next month">&#8250;</button>
+    </div>
+    <div class="dow">${DAYS.map(d => `<div>${d}</div>`).join("")}</div>
+    <div class="days">${cells.join("")}</div>
+  </section>
+  <div class="details month">
+    <h3 class="sec">${MONTHS[cur]} activities</h3>
+    ${evs.length ? evs.map(evHtml).join("") : `<div class="empty">Nothing planned yet.</div>`}
+  </div>`;
+}
+
+function renderYear() {
+  return `<div class="grid">` + MONTHS.map((name, i) => {
+    const evs = shown().filter(e => monthOf(e) === i).sort(byDate);
+    const isNow = today.getFullYear() === YEAR && today.getMonth() === i;
+    return `<section class="month ${isNow ? "now" : ""}"><h2>${name}</h2>` +
+      (evs.length ? evs.map(evHtml).join("") : `<div class="empty">Nothing planned yet.</div>`) + `</section>`;
+  }).join("") + `</div>`;
+}
+
+function render() {
+  document.getElementById("view").innerHTML = view === "month" ? renderMonth() : renderYear();
+  const upcoming = EVENTS.filter(e => e.date && parse(e.date) >= today).sort(byDate)[0];
   const nx = document.getElementById("next");
   if (upcoming) {
     const days = Math.round((parse(upcoming.date) - today) / 864e5);
@@ -107,11 +187,41 @@ function render() {
   } else nx.hidden = true;
 }
 
+const orgbar = document.getElementById("orgbar");
+orgbar.innerHTML = `<button class="pill on" data-o="all">All organizations</button>` +
+  ORGS.map(o => `<button class="pill" data-o="${esc(o)}">${esc(o)}</button>`).join("");
+orgbar.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  org = b.dataset.o;
+  orgbar.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
 document.getElementById("bar").addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return;
   filter = b.dataset.f;
   document.querySelectorAll("#bar button").forEach(x => x.classList.toggle("on", x === b));
   render();
+});
+document.getElementById("viewbar").addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  view = b.dataset.v;
+  document.querySelectorAll("#viewbar button").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+document.getElementById("view").addEventListener("click", ev => {
+  const nav = ev.target.closest(".nav");
+  if (nav) { cur = Math.min(11, Math.max(0, cur + Number(nav.dataset.step))); render(); return; }
+  const tag = ev.target.closest(".tag");
+  if (tag) {
+    const el = document.getElementById("ev-" + tag.dataset.id);
+    el.scrollIntoView({ behavior:"smooth", block:"center" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }
+});
+document.addEventListener("keydown", ev => {
+  if (view !== "month") return;
+  if (ev.key === "ArrowLeft" && cur > 0) { cur--; render(); }
+  if (ev.key === "ArrowRight" && cur < 11) { cur++; render(); }
 });
 render();
 </script>
