@@ -6,6 +6,15 @@
 window.CALENDAR_TITLE = "District Calendar of Activities 2027";
 window.CALENDAR_UPDATED = "2026-12-13";
 
+// Colour for each organization. Avoid red: red is kept for days with more than one activity.
+// A new organization without a colour here gets one picked for it automatically.
+window.ORG_COLORS = {
+  "Missionary Work": "#2f5d9e",
+  "Youth": "#1a7f4b",
+  "Young Women": "#7a4fb5",
+  "Young Men": "#0e7c86"
+};
+
 window.EVENTS = [
   {
     date: "2027-01-10",

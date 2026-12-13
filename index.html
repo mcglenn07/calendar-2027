@@ -6,7 +6,8 @@
 <title>District Calendar of Activities 2027</title>
 <style>
   :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --accent:#2f5d9e;
-          --ok:#1a7f4b; --ok-bg:#e6f5ec; --tent:#9a6700; --tent-bg:#fff4d6; --tbd:#555; --tbd-bg:#eceef2; }
+          --ok:#1a7f4b; --ok-bg:#e6f5ec; --tent:#9a6700; --tent-bg:#fff4d6; --tbd:#555; --tbd-bg:#eceef2;
+          --red:#c62828; --red-bg:#fdecec; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
   header { background:var(--accent); color:#fff; padding:28px 20px; }
@@ -36,9 +37,10 @@
   .num { font-size:.8rem; font-weight:600; color:var(--muted); }
   .day.today .num { background:var(--accent); color:#fff; border-radius:999px; padding:1px 7px; }
   .tag { display:block; width:100%; text-align:left; margin-top:4px; border:0; border-radius:4px; padding:3px 6px; font-size:.74rem; font-weight:600; line-height:1.25; cursor:pointer; }
-  .tag.confirmed { background:var(--ok-bg); color:var(--ok); }
-  .tag.tentative { background:var(--tent-bg); color:var(--tent); }
-  .tag.tbd { background:var(--tbd-bg); color:var(--tbd); }
+  .tag { background:color-mix(in srgb, var(--c) 14%, #fff); color:var(--c); }
+  .tag.clash { box-shadow:inset 0 0 0 2px var(--red); }
+  .day.clash { background:var(--red-bg); }
+  .day.clash .num { color:var(--red); }
   .tag.past { opacity:.55; }
 
   .details { margin-top:14px; }
@@ -57,8 +59,14 @@
   .when { font-size:.78rem; font-weight:600; color:var(--muted); }
   .ev h3 { margin:2px 0 4px; font-size:.98rem; }
   .ev p { margin:0 0 4px; font-size:.86rem; }
-  .org { font-size:.72rem; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:.04em; margin:-2px 0 4px; }
+  .org { font-size:.72rem; font-weight:700; color:var(--c); text-transform:uppercase; letter-spacing:.04em; margin:-2px 0 4px; }
   #orgbar .pill.on { background:var(--ink); border-color:var(--ink); }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:999px; background:var(--c); margin-right:6px; vertical-align:-1px; }
+  .chip.clash { background:var(--red-bg); color:var(--red); }
+  .ev.clash .when { color:var(--red); }
+  .clashes { background:var(--red-bg); border:1px solid #f3c2c2; border-radius:10px; padding:12px 16px; margin-bottom:18px; color:var(--red); font-size:.88rem; }
+  .clashes strong { display:block; margin-bottom:4px; }
+  .clashes ul { margin:0; padding-left:18px; color:var(--ink); }
   .meta { font-size:.78rem; color:var(--muted); }
   .chip { display:inline-block; font-size:.68rem; font-weight:700; padding:2px 8px; border-radius:999px; margin-left:6px; text-transform:uppercase; letter-spacing:.03em; }
   .chip.confirmed { background:var(--ok-bg); color:var(--ok); }
@@ -71,7 +79,7 @@
     main { padding:12px; }
     .day { min-height:64px; padding:4px; }
     .tag { font-size:0; padding:0; height:8px; border-radius:999px; }
-    .tag.confirmed { background:var(--ok); } .tag.tentative { background:var(--tent); } .tag.tbd { background:var(--tbd); }
+    .tag { background:var(--c); } .tag.clash { box-shadow:0 0 0 2px var(--red); }
   }
   @media print { header { background:none; color:#000; } .bar, .next, .nav { display:none; } .month { break-inside:avoid; } }
 </style>
@@ -83,6 +91,7 @@
 </header>
 <main>
   <div class="next" id="next" hidden></div>
+  <div class="clashes" id="clashes" hidden></div>
   <div class="bar" id="viewbar">
     <button class="pill on" data-v="month">Month</button>
     <button class="pill" data-v="year">Whole year</button>
@@ -116,8 +125,16 @@ const whenText = e => e.date
 const today = (() => { const t = new Date(); t.setHours(0,0,0,0); return t; })();
 const EVENTS = window.EVENTS.map((e, i) => ({ ...e, id: i }));
 const ORGS = [...new Set(EVENTS.map(e => e.org || "General"))].sort();
+
 const shown = () => EVENTS.filter(e => (filter === "all" || e.status === filter) && (org === "all" || (e.org || "General") === org));
 const isPast = e => e.date && parse(e.date) < today;
+const PALETTE = ["#2f5d9e","#1a7f4b","#7a4fb5","#0e7c86","#9a6700","#4b5563","#5b6abf","#2e7d32"];
+const orgName = e => e.org || "General";
+const colorOf = o => (window.ORG_COLORS || {})[o] || PALETTE[[...o].reduce((h,c) => h + c.charCodeAt(0), 0) % PALETTE.length];
+const cvar = e => `--c:${colorOf(orgName(e))}`;
+// Rule: one district activity per day. Count every activity, whatever the filter.
+const PER_DAY = EVENTS.reduce((m,e) => { if (e.date) (m[e.date] ??= []).push(e); return m; }, {});
+const isClash = e => e.date && PER_DAY[e.date].length > 1;
 const byDate = (a,b) => (a.date || "9").localeCompare(b.date || "9");
 
 // Start on this month during 2027, otherwise on the month of the next activity.
@@ -128,10 +145,10 @@ document.getElementById("title").textContent = window.CALENDAR_TITLE;
 document.title = window.CALENDAR_TITLE;
 document.getElementById("updated").textContent = "Last updated: " + window.CALENDAR_UPDATED;
 
-const evHtml = e => `<div class="ev ${isPast(e) ? "past" : ""}" id="ev-${e.id}">
-  <div class="when">${esc(whenText(e))}<span class="chip ${esc(e.status)}">${esc(LABEL[e.status] || e.status)}</span></div>
+const evHtml = e => `<div class="ev ${isPast(e) ? "past" : ""} ${isClash(e) ? "clash" : ""}" id="ev-${e.id}" style="${cvar(e)}">
+  <div class="when">${esc(whenText(e))}<span class="chip ${esc(e.status)}">${esc(LABEL[e.status] || e.status)}</span>${isClash(e) ? `<span class="chip clash">Conflict</span>` : ""}</div>
   <h3>${esc(e.title)}</h3>
-  <div class="org">${esc(e.org || "General")}</div>
+  <div class="org"><span class="dot"></span>${esc(orgName(e))}</div>
   ${e.details ? `<p>${esc(e.details)}</p>` : ""}
   <div class="meta">${e.audience ? "For: " + esc(e.audience) : ""}${e.note ? " &middot; " + esc(e.note) : ""}</div>
 </div>`;
@@ -147,8 +164,9 @@ function renderMonth() {
     const iso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
     const inMonth = d.getMonth() === cur;
     const tags = inMonth ? evs.filter(e => e.date === iso)
-      .map(e => `<button class="tag ${esc(e.status)} ${isPast(e) ? "past" : ""}" data-id="${e.id}" title="${esc(e.title)}">${esc(e.title)}</button>`).join("") : "";
-    cells.push(`<div class="day ${inMonth ? "" : "out"} ${+d === +today ? "today" : ""}">
+      .map(e => `<button class="tag ${isPast(e) ? "past" : ""} ${isClash(e) ? "clash" : ""}" style="${cvar(e)}" data-id="${e.id}" title="${esc(orgName(e) + ": " + e.title)}">${esc(e.title)}</button>`).join("") : "";
+    const clashDay = inMonth && PER_DAY[iso] && PER_DAY[iso].length > 1;
+    cells.push(`<div class="day ${inMonth ? "" : "out"} ${+d === +today ? "today" : ""} ${clashDay ? "clash" : ""}">
       <span class="num">${d.getDate()}</span>${tags}</div>`);
   }
   return `<section class="cal">
@@ -175,6 +193,15 @@ function renderYear() {
   }).join("") + `</div>`;
 }
 
+function renderClashes() {
+  const days = Object.keys(PER_DAY).filter(d => PER_DAY[d].length > 1).sort();
+  const box = document.getElementById("clashes");
+  box.hidden = !days.length;
+  box.innerHTML = `<strong>${days.length} day${days.length === 1 ? "" : "s"} with more than one activity (rule: one district activity per day)</strong><ul>` +
+    days.map(d => `<li>${esc(whenText({ date: d }))}: ${PER_DAY[d].map(e => `${esc(e.title)} (${esc(orgName(e))})`).join(" &middot; ")}</li>`).join("") + `</ul>`;
+}
+renderClashes();
+
 function render() {
   document.getElementById("view").innerHTML = view === "month" ? renderMonth() : renderYear();
   const upcoming = EVENTS.filter(e => e.date && parse(e.date) >= today).sort(byDate)[0];
@@ -189,7 +216,7 @@ function render() {
 
 const orgbar = document.getElementById("orgbar");
 orgbar.innerHTML = `<button class="pill on" data-o="all">All organizations</button>` +
-  ORGS.map(o => `<button class="pill" data-o="${esc(o)}">${esc(o)}</button>`).join("");
+  ORGS.map(o => `<button class="pill" data-o="${esc(o)}" style="--c:${colorOf(o)}"><span class="dot"></span>${esc(o)}</button>`).join("");
 orgbar.addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return;
   org = b.dataset.o;
