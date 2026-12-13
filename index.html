@@ -132,7 +132,7 @@ const evHtml = e => `<div class="ev ${isPast(e) ? "past" : ""}" id="ev-${e.id}">
   <div class="when">${esc(whenText(e))}<span class="chip ${esc(e.status)}">${esc(LABEL[e.status] || e.status)}</span></div>
   <h3>${esc(e.title)}</h3>
   <div class="org">${esc(e.org || "General")}</div>
-  <p>${esc(e.details)}</p>
+  ${e.details ? `<p>${esc(e.details)}</p>` : ""}
   <div class="meta">${e.audience ? "For: " + esc(e.audience) : ""}${e.note ? " &middot; " + esc(e.note) : ""}</div>
 </div>`;
 
