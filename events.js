@@ -4,7 +4,7 @@
 // status: "confirmed" | "tentative" | "tbd"
 // org: which organization runs it, e.g. "Missionary Work", "Relief Society". Filter buttons are made from these.
 window.CALENDAR_TITLE = "District Calendar of Activities 2027";
-window.CALENDAR_UPDATED = "2026-12-13";
+window.CALENDAR_UPDATED = "2026-12-20";
 
 // Colour for each organization. Avoid red: red is kept for days with more than one activity.
 // A new organization without a colour here gets one picked for it automatically.
@@ -244,6 +244,24 @@ window.EVENTS = [
     title: "Christmas and Year-End Party",
     details: "",
     audience: "Youth",
+    status: "confirmed"
+  },
+
+  // Branch activities
+  {
+    date: "2027-01-31",
+    org: "Aringay 1",
+    title: "Family History Activity",
+    details: "",
+    audience: "Aringay 1 Branch",
+    status: "confirmed"
+  },
+  {
+    date: "2027-05-30",
+    org: "Aringay 2",
+    title: "Family History Activity",
+    details: "",
+    audience: "Aringay 2 Branch",
     status: "confirmed"
   }
 ];
