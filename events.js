@@ -4,7 +4,7 @@
 // status: "confirmed" | "tentative" | "tbd"
 // org: which organization runs it, e.g. "Missionary Work", "Relief Society". Filter buttons are made from these.
 window.CALENDAR_TITLE = "District Calendar of Activities 2027";
-window.CALENDAR_UPDATED = "2026-12-20";
+window.CALENDAR_UPDATED = "2026-12-21";
 
 // Colour for each organization. Avoid red: red is kept for days with more than one activity.
 // A new organization without a colour here gets one picked for it automatically.
@@ -244,6 +244,169 @@ window.EVENTS = [
     title: "Christmas and Year-End Party",
     details: "",
     audience: "Youth",
+    status: "confirmed"
+  },
+
+  // Primary
+  {
+    date: "2027-01-16",
+    org: "Primary",
+    title: "Leadership Training",
+    details: "1st quarter",
+    audience: "Primary",
+    budget: 6000,
+    status: "confirmed"
+  },
+  {
+    date: "2027-05-22",
+    org: "Primary",
+    title: "Primary Day Camp",
+    details: "2nd quarter",
+    audience: "Primary",
+    budget: 10000,
+    status: "confirmed"
+  },
+  {
+    date: "2027-09-18",
+    org: "Primary",
+    title: "Primary Anniversary: Light the World Service Project",
+    details: "Making cards for senior citizens. 3rd quarter.",
+    audience: "Primary",
+    budget: 8000,
+    status: "confirmed"
+  },
+  {
+    date: "2027-11-06",
+    org: "Primary",
+    title: "Temple Treat",
+    details: "Dress like a prophet or temple workers. 4th quarter.",
+    audience: "Primary",
+    budget: 10000,
+    status: "confirmed"
+  },
+  {
+    date: "2027-12-11",
+    org: "Primary",
+    title: "Primary Christmas Activity",
+    details: "",
+    audience: "Primary",
+    budget: 10000,
+    status: "confirmed"
+  },
+
+  // Young Single Adults
+  {
+    date: "2027-01-23",
+    org: "YSA",
+    title: "Amazing Race",
+    details: "",
+    audience: "YSA",
+    status: "confirmed"
+  },
+  {
+    date: "2027-02-20",
+    org: "YSA",
+    title: "Dating Game",
+    details: "",
+    audience: "YSA",
+    status: "confirmed"
+  },
+  {
+    date: "2027-02-27",
+    org: "YSA",
+    title: "Dance Social",
+    details: "",
+    audience: "YSA",
+    status: "confirmed"
+  },
+  {
+    date: "2027-03-20",
+    org: "YSA",
+    title: "Sportfest and Cheering Competition",
+    details: "",
+    audience: "YSA",
+    status: "confirmed"
+  },
+  {
+    date: "2027-04-23",
+    org: "YSA",
+    title: "Card Games",
+    details: "",
+    audience: "YSA",
+    status: "tentative",
+    note: "Apr 23 is a Friday. Please confirm the date."
+  },
+  {
+    date: "2027-04-24",
+    org: "YSA",
+    title: "Cookfest",
+    details: "",
+    audience: "YSA",
+    status: "confirmed"
+  },
+  {
+    date: "2027-05-08",
+    org: "YSA",
+    title: "Water Activity",
+    details: "",
+    audience: "YSA",
+    status: "confirmed"
+  },
+  {
+    date: "2027-06-19",
+    org: "YSA",
+    title: "Temple Trip",
+    details: "",
+    audience: "YSA",
+    status: "confirmed"
+  },
+  {
+    date: "2027-07-10",
+    org: "YSA",
+    title: "Institute Night",
+    details: "",
+    audience: "YSA",
+    status: "confirmed"
+  },
+  {
+    date: "2027-08-14",
+    org: "YSA",
+    title: "Skills Activity",
+    details: "",
+    audience: "YSA",
+    status: "confirmed"
+  },
+  {
+    date: null, month: 9,
+    org: "YSA",
+    title: "Wellness Activity",
+    details: "",
+    audience: "YSA",
+    status: "tbd",
+    note: "Specific date to be set."
+  },
+  {
+    date: "2027-10-23",
+    org: "YSA",
+    title: "YSA's Got Talent",
+    details: "",
+    audience: "YSA",
+    status: "confirmed"
+  },
+  {
+    date: "2027-11-06",
+    org: "YSA",
+    title: "Temple Trip",
+    details: "",
+    audience: "YSA",
+    status: "confirmed"
+  },
+  {
+    date: "2027-12-04",
+    org: "YSA",
+    title: "Gift Giving",
+    details: "",
+    audience: "YSA",
     status: "confirmed"
   },
 

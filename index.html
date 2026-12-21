@@ -150,7 +150,7 @@ const evHtml = e => `<div class="ev ${isPast(e) ? "past" : ""} ${isClash(e) ? "c
   <h3>${esc(e.title)}</h3>
   <div class="org"><span class="dot"></span>${esc(orgName(e))}</div>
   ${e.details ? `<p>${esc(e.details)}</p>` : ""}
-  <div class="meta">${e.audience ? "For: " + esc(e.audience) : ""}${e.note ? " &middot; " + esc(e.note) : ""}</div>
+  <div class="meta">${e.audience ? "For: " + esc(e.audience) : ""}${e.budget ? " &middot; Budget: &#8369;" + Number(e.budget).toLocaleString("en-PH") : ""}${e.note ? " &middot; " + esc(e.note) : ""}</div>
 </div>`;
 
 function renderMonth() {
